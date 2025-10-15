@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Terminal</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #0f0;
+      font-family: monospace;
+      padding: 20px;
+    }
+    #terminal {
+      white-space: pre-wrap;
+    }
+    input {
+      background-color: #000;
+      color: #0f0;
+      border: none;
+      outline: none;
+      font-family: monospace;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="terminal">Terminal başlatılıyor...\n</div>
+  <input type="text" id="commandInput" autofocus placeholder="Komut girin...">
+
+  <script>
+    const terminal = document.getElementById('terminal');
+    const input = document.getElementById('commandInput');
+
+    input.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') {
+        const command = input.value;
+        terminal.textContent += `> ${command}\n`;
+        input.value = '';
+
+        // Basit komut simülasyonu
+        if (command === 'start') {
+          terminal.textContent += 'Site başlatılıyor...\n';
+        } else if (command === 'help') {
+          terminal.textContent += 'Kullanılabilir komutlar: start, help, clear\n';
+        } else if (command === 'clear') {
+          terminal.textContent = '';
+        } else {
+          terminal.textContent += `Tanınmayan komut: ${command}\n`;
+        }
+      }
+    });
+  </script>
